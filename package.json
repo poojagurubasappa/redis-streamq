@@ -1,6 +1,6 @@
 {
   "name": "redis-streamq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A small, dependency-light, type-safe event queue for Node.js backed by Redis Streams. Reliable at-least-once delivery, delayed jobs, retries with backoff, dead-letter queue, concurrency and graceful shutdown.",
   "type": "module",
   "license": "MIT",
