@@ -33,6 +33,53 @@ new Worker("emails", async (job) => {
 - **Fully typed** generic payloads and a typed event emitter.
 - **Tiny surface area.** `ioredis` is the only (peer) dependency.
 
+## Where does redis-streamq fit?
+
+Node.js has several excellent queue libraries. Each solves a slightly different
+problem. **redis-streamq** is for when you already run Redis and want a
+**small, reliable queue** built on **Redis Streams** — without adopting a larger
+job framework or standing up separate infrastructure.
+
+### What redis-streamq gives you
+
+- A **focused API**: `Queue` (produce) and `Worker` (consume).
+- **At-least-once delivery** via Redis Streams consumer groups and explicit acks.
+- **Production basics** in one place: retries with backoff, a dead-letter queue
+  (with inspection and replay), delayed jobs, stalled-job recovery, concurrency
+  control, and graceful shutdown.
+- **One peer dependency** (`ioredis`) — you bring the Redis client and
+  connection setup you already use (TLS, Sentinel, Cluster, etc.).
+- **TypeScript-first** generics and a typed event emitter.
+
+### When redis-streamq is a good fit
+
+- You want **Streams semantics** (consumer groups, pending entries, reclaim)
+  with a minimal learning curve.
+- Your workload needs **reliable background jobs**, not cron scheduling, job
+  flows, or a built-in dashboard.
+- You prefer a **small dependency footprint** and a library you can read through
+  in an afternoon.
+
+### When another tool may suit you better
+
+These are all solid choices — pick based on what your project needs:
+
+- **[BullMQ](https://docs.bullmq.io/)** — a full-featured Redis job system with
+  repeatable/cron jobs, flows, rate limiting, and a rich ecosystem (e.g. Bull
+  Board). A great option when you need those capabilities.
+- **[bee-queue](https://github.com/bee-queue/bee-queue)** — a Redis-backed job
+  queue with a straightforward API, well suited to many common job-processing
+  workloads.
+- **Raw Redis lists** (`LPUSH` / `BRPOP`) — a simple pattern when you want the
+  lightest possible Redis primitive and can design reliability yourself.
+- **Dedicated brokers** (RabbitMQ, Amazon SQS, etc.) — when messaging, routing,
+  and broker-managed scaling are central to your architecture rather than
+  extending an existing Redis deployment.
+
+If your needs grow beyond what redis-streamq offers, moving to a fuller job
+system is a natural step — concepts like retries, dead-lettering, and delayed
+work translate directly.
+
 ## Requirements
 
 - **Node.js >= 24**
