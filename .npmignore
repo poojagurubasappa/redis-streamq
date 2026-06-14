@@ -1,0 +1,13 @@
+src/
+test/
+examples/
+coverage/
+node_modules/
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+.editorconfig
+.github/
+*.tsbuildinfo
+.env
+.env.*

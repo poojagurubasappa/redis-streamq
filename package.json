@@ -1,0 +1,82 @@
+{
+  "name": "redis-streamq",
+  "version": "0.1.0",
+  "description": "A small, dependency-light, type-safe event queue for Node.js backed by Redis Streams. Reliable at-least-once delivery, delayed jobs, retries with backoff, dead-letter queue, concurrency and graceful shutdown.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Pooja Gurubasappa",
+    "url": "https://github.com/poojagurubasappa"
+  },
+  "homepage": "https://github.com/poojagurubasappa/redis-streamq#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poojagurubasappa/redis-streamq.git"
+  },
+  "bugs": {
+    "url": "https://github.com/poojagurubasappa/redis-streamq/issues"
+  },
+  "keywords": [
+    "redis",
+    "queue",
+    "event-queue",
+    "message-queue",
+    "job-queue",
+    "streams",
+    "redis-streams",
+    "worker",
+    "background-jobs",
+    "task-queue",
+    "delayed-jobs",
+    "retry",
+    "dead-letter-queue",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">= 24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist coverage",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "peerDependencies": {
+    "ioredis": "^5.3.0"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "^4.0.0",
+    "ioredis": "^5.4.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
